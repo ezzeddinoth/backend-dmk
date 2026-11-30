@@ -1,0 +1,91 @@
+basePath: /api
+definitions:
+  dto.Count:
+    properties:
+      amount:
+        type: string
+      id:
+        type: integer
+    required:
+    - amount
+    - id
+    type: object
+  dto.ResponseError:
+    properties:
+      errorMessage:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: dhkr Specification
+  title: dhkr
+  version: "1.0"
+paths:
+  /count/{id}:
+    get:
+      description: get count by id
+      parameters:
+      - description: Count ID
+        in: path
+        maximum: 7
+        minimum: 1
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Count'
+        "400":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+      summary: get count by id
+      tags:
+      - count
+    put:
+      consumes:
+      - application/json
+      description: update count entries
+      parameters:
+      - description: Count ID
+        in: path
+        maximum: 7
+        minimum: 1
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.Count'
+        "400":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/dto.ResponseError'
+      summary: update count entries
+      tags:
+      - count
+swagger: "2.0"
