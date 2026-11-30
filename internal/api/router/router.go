@@ -76,7 +76,7 @@ func (r *router) addCountRoutes(routerGroup *gin.RouterGroup) {
 }
 
 func (r *router) addUI() {
-	distPath := "../dist"
+	distPath := "dist"
 
 	r.engine.NoRoute(func(c *gin.Context) {
 		path := c.Request.URL.Path

@@ -18,6 +18,7 @@ WORKDIR /root/
 
 # Copy the binary from the builder stage
 COPY --from=builder /backend-dhkr .
+COPY cmd/dist ./dist
 
 # Expose your application port (if it's a web server)
 EXPOSE 8080
