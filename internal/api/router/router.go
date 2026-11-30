@@ -124,11 +124,12 @@ func corsConfig() cors.Config {
 		AllowHeaders:     []string{"Authorization", "Content-Type"},
 		ExposeHeaders:    []string{"Content-Length"},
 		AllowCredentials: true,
+		AllowOrigins:     []string{"https://HSDJASPEWQEJJDMASDQEPJHWQeqwkjegvehjkekhwq3123gkjdbsahsvdfasjhvcasmvc gejhc"},
 	}
-
-	if allowed := os.Getenv("ALLOWED_ORIGINS_LIST"); allowed != "" {
+	/*allowed := ""
+	if allowed != "" {
 		config.AllowOrigins = strings.Split(allowed, ";")
-	}
+	}*/
 
 	return config
 }
