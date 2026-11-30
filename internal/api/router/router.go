@@ -4,7 +4,9 @@ import (
 	"dhkr/internal/api/handler"
 	"dhkr/internal/build"
 	"log"
+	"net/http"
 	"os"
+	"path/filepath"
 	"strings"
 
 	"github.com/gin-contrib/cors"
@@ -73,10 +75,42 @@ func (r *router) addCountRoutes(routerGroup *gin.RouterGroup) {
 	}
 }
 
+func (r *router) addUI() {
+	distPath := "../dist"
+
+	r.engine.NoRoute(func(c *gin.Context) {
+		path := c.Request.URL.Path
+
+		// Never handle API requests as frontend requests
+		if path == "/api" || strings.HasPrefix(path, "/api/") {
+			c.Status(http.StatusNotFound)
+			return
+		}
+
+		// Check whether the requested file exists
+		filePath := filepath.Join(distPath, filepath.FromSlash(path))
+
+		if info, err := os.Stat(filePath); err == nil && !info.IsDir() {
+			c.File(filePath)
+			return
+		}
+
+		// Missing static assets should return 404, not index.html
+		if strings.HasPrefix(path, "/assets/") {
+			c.Status(http.StatusNotFound)
+			return
+		}
+
+		// React SPA fallback
+		c.File(filepath.Join(distPath, "index.html"))
+	})
+}
+
 func (r *router) addRoutes() {
 	public := r.engine.Group("/api")
 
 	r.addCountRoutes(public)
+	r.addUI()
 
 	if !r.releaseMode {
 		r.engine.GET("/api/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
